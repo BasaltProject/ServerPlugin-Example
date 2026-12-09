@@ -97,7 +97,7 @@ host command_source_name(3, cap=256) = 5 "Steve"
 host player_by_name("Steve") = 1
 host packet_names("serverbound", cap=1024) = 87 ["serverbound.chat_message", "serverbound.chat_command", "serverbound.play.custom_payload"]
 host packet_names("", cap=1024) = 172 ["clientbound.set_title_text", "clientbound.system_chat", "clientbound.configuration.0x07", "serverbound.chat_message", "serverbound.chat_command", "serverbound.play.custom_payload"]
-host packet_lookup("serverbound.chat_message", cap=1024) = 73 {"name": "serverbound.chat_message", "phase": "play", "serverbound": true, "id": 8, "wildcard": false}
+host packet_lookup("serverbound.chat_message", cap=1024) = 73 {"name": "serverbound.chat_message", "phase": "play", "serverbound": true, "id": 9, "wildcard": false}
 host packet_lookup("clientbound.play.*", cap=1024) = 61 {"name": "clientbound.play.*", "phase": null, "serverbound": null, "id": null, "wildcard": true}
 host packet_lookup("bogus.name", cap=1024) = -3
 host packet_player_actions(cap=1024) = 261 ["use_item", "use_item_on", "container_click", "interact", "attack", "custom_payload", "chat_command", "move", "pick_block", "pick_entity", "place_recipe", "creative_slot", "sign_update", "rename_item", "beacon", "select_trade", "container_button", "container_close", "held_slot", "chat", "edit_book"]
@@ -144,7 +144,7 @@ host packet_ctx_body(8, cap=1024) = 2 b"6869"
 host packet_ctx_player(8) = 1
 host packet_ctx_set_body(8, b"686923") = 0
 callback token=60 ctx=9
-host packet_ctx_info(9, cap=1024) = 184 {"kind": "packet", "name": "serverbound.chat_message", "phase": "play", "id": 8, "serverbound": true, "connection": 1, "protocol": 777, "translated": false, "size": 2, "player_name": "Steve", "player_uuid": "uuid-Steve", "cancelled": false, "observer": true}
+host packet_ctx_info(9, cap=1024) = 184 {"kind": "packet", "name": "serverbound.chat_message", "phase": "play", "id": 9, "serverbound": true, "connection": 1, "protocol": 778, "translated": false, "size": 2, "player_name": "Steve", "player_uuid": "uuid-Steve", "cancelled": false, "observer": true}
 host log(1, "serverbound.chat_message")
 host packet_ctx_cancel(9) = -4
 world packet serverbound.chat_message delivered b"686923"
@@ -154,13 +154,13 @@ host packet_ctx_body(10, cap=1024) = 4 b"21686c70"
 host packet_ctx_player(10) = 1
 host packet_ctx_cancel(10) = 0
 callback token=60 ctx=11
-host packet_ctx_info(11, cap=1024) = 184 {"kind": "packet", "name": "serverbound.chat_message", "phase": "play", "id": 8, "serverbound": true, "connection": 1, "protocol": 777, "translated": false, "size": 4, "player_name": "Steve", "player_uuid": "uuid-Steve", "cancelled": true, "observer": true}
+host packet_ctx_info(11, cap=1024) = 184 {"kind": "packet", "name": "serverbound.chat_message", "phase": "play", "id": 9, "serverbound": true, "connection": 1, "protocol": 778, "translated": false, "size": 4, "player_name": "Steve", "player_uuid": "uuid-Steve", "cancelled": true, "observer": true}
 host log(1, "serverbound.chat_message")
 host packet_ctx_cancel(11) = -4
 world packet serverbound.chat_message cancelled
 # packet_out Steve clientbound.set_title_text 7469746c65
 callback token=59 ctx=12
-host packet_ctx_info(12, cap=1024) = 187 {"kind": "packet", "name": "clientbound.set_title_text", "phase": "play", "id": 106, "serverbound": false, "connection": 1, "protocol": 777, "translated": false, "size": 5, "player_name": "Steve", "player_uuid": "uuid-Steve", "cancelled": false, "observer": true}
+host packet_ctx_info(12, cap=1024) = 187 {"kind": "packet", "name": "clientbound.set_title_text", "phase": "play", "id": 117, "serverbound": false, "connection": 1, "protocol": 778, "translated": false, "size": 5, "player_name": "Steve", "player_uuid": "uuid-Steve", "cancelled": false, "observer": true}
 host log(1, "clientbound.set_title_text")
 host packet_ctx_cancel(12) = -4
 world packet clientbound.set_title_text delivered b"7469746c65"
@@ -173,7 +173,7 @@ world connection-received Steve serverbound.chat_message b"6869"
 world listeners-skipped serverbound.chat_message (re-entrant)
 host packet_ctx_send(13, "serverbound.chat_message", b"6e6f", 0) = -3
 callback token=60 ctx=14
-host packet_ctx_info(14, cap=1024) = 184 {"kind": "packet", "name": "serverbound.chat_command", "phase": "play", "id": 6, "serverbound": true, "connection": 1, "protocol": 777, "translated": false, "size": 5, "player_name": "Steve", "player_uuid": "uuid-Steve", "cancelled": false, "observer": true}
+host packet_ctx_info(14, cap=1024) = 184 {"kind": "packet", "name": "serverbound.chat_command", "phase": "play", "id": 7, "serverbound": true, "connection": 1, "protocol": 778, "translated": false, "size": 5, "player_name": "Steve", "player_uuid": "uuid-Steve", "cancelled": false, "observer": true}
 host log(1, "serverbound.chat_command")
 host packet_ctx_cancel(14) = -4
 world packet serverbound.chat_command delivered b"2f686f6d65"
@@ -203,7 +203,7 @@ host packet_unlisten(4) = -2
 host packet_unlisten(0) = -3
 # packet_in Steve serverbound.chat_command 2f686f6d65
 callback token=60 ctx=18
-host packet_ctx_info(18, cap=1024) = 184 {"kind": "packet", "name": "serverbound.chat_command", "phase": "play", "id": 6, "serverbound": true, "connection": 1, "protocol": 777, "translated": false, "size": 5, "player_name": "Steve", "player_uuid": "uuid-Steve", "cancelled": false, "observer": true}
+host packet_ctx_info(18, cap=1024) = 184 {"kind": "packet", "name": "serverbound.chat_command", "phase": "play", "id": 7, "serverbound": true, "connection": 1, "protocol": 778, "translated": false, "size": 5, "player_name": "Steve", "player_uuid": "uuid-Steve", "cancelled": false, "observer": true}
 host log(1, "serverbound.chat_command")
 host packet_ctx_cancel(18) = -4
 world packet serverbound.chat_command delivered b"2f686f6d65"
