@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="Java Edition" src="https://img.shields.io/badge/Java_Edition-26.3-62B47A?logo=minecraft&logoColor=white">
+  <img alt="Java Edition" src="https://img.shields.io/badge/Java_Edition-26.4-62B47A?logo=minecraft&logoColor=white">
   <img alt="C++" src="https://img.shields.io/badge/language-C%2B%2B-00599C?logo=cplusplus&logoColor=white">
   <img alt="WebAssembly" src="https://img.shields.io/badge/WebAssembly-654FF0?logo=webassembly&logoColor=white">
   <img alt="Plugin ABI" src="https://img.shields.io/badge/plugin_abi-1-000080">

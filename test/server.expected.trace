@@ -175,7 +175,7 @@ host command_reply(8, "@server-line", {text="Steve is here"}) = 0
 world reply Steve "<gray>Steve is here"
 # command Steve srv info
 callback token=19 ctx=9
-host server_info(cap=1024) = 361 {"software": "Basalt", "version": "trace", "minecraft": "26.3", "protocol": 777, "tps_1m": 20, "tps_5m": 20, "tps_15m": 20, "mean_tick_ms": 1.5, "tick_rate": 20, "frozen": false, "paused": false, "online": 2, "max_players": 20, "plugins": [{"id": "example", "name": "Example", "version": "1.0.0", "disabled": false}], "plugin": {"id": "example", "name": "Example", "version": "1.0.0", "authors": ["Whiron"], "lane": 0, "lanes": 1, "folder": "plugins/example"}}
+host server_info(cap=1024) = 361 {"software": "Basalt", "version": "trace", "minecraft": "26.4", "protocol": 778, "tps_1m": 20, "tps_5m": 20, "tps_15m": 20, "mean_tick_ms": 1.5, "tick_rate": 20, "frozen": false, "paused": false, "online": 2, "max_players": 20, "plugins": [{"id": "example", "name": "Example", "version": "1.0.0", "disabled": false}], "plugin": {"id": "example", "name": "Example", "version": "1.0.0", "authors": ["Whiron"], "lane": 0, "lanes": 1, "folder": "plugins/example"}}
 host command_reply(9, "@server-line", {text="info 0"}) = 0
 world reply Steve "<gray>info 0"
 host command_reply(9, "@server-line", {text="online 2"}) = 0
@@ -300,33 +300,33 @@ host log(1, "echo 42")
 # tick 1
 # command Steve srv later
 callback token=24 ctx=16
-host task_wait(20, 66) = 2
+host task_wait(20, 1088) = 2
 host command_reply(16, "@server-line", {text="wait 1"}) = 0
 world reply Steve "<gray>wait 1"
-host task_at("world", 0, 0, 67) = 3
+host task_at("world", 0, 0, 1089) = 3
 host command_reply(16, "@server-line", {text="at 1"}) = 0
 world reply Steve "<gray>at 1"
-host task_at("elsewhere", 0, 0, 68) = -1
+host task_at("elsewhere", 0, 0, 66) = -1
 host command_reply(16, "@server-line", {text="at unknown -1"}) = 0
 world reply Steve "<gray>at unknown -1"
-host profile_lookup("Notch", 69) = 4
+host profile_lookup("Notch", 1090) = 4
 host command_reply(16, "@server-line", {text="lookup 1"}) = 0
 world reply Steve "<gray>lookup 1"
-callback token=67 ctx=17
+callback token=1089 ctx=17
 host log(1, "placed 1")
 world profile-lookup finished
-callback token=69 ctx=18
+callback token=1090 ctx=18
 host value_result(18, cap=1024) = 95 {"uuid": "069a79f4-44e9-4726-a5be-fca90e38aaf5", "name": "Notch", "texture": "dGV4dHVyZXM=", "signature": "c2ln"}
 host log(1, "profile 36")
 # tick 20
-callback token=66 ctx=19
+callback token=1088 ctx=19
 host log(1, "waited 2")
 # command Steve srv manage
 callback token=25 ctx=20
-host command_register_ex("dyn [amount: float] [loud: bool]", "", 70, 71) = 0
+host command_register_ex("dyn [amount: float] [loud: bool]", "", 2112, 2114) = 0
 host command_reply(20, "@server-line", {text="register 0"}) = 0
 world reply Steve "<gray>register 0"
-host command_register_ex("dyn [amount: float] [loud: bool]", "", 72, -1) = -3
+host command_register_ex("dyn [amount: float] [loud: bool]", "", 2113, -1) = -3
 host command_reply(20, "@server-line", {text="again -3"}) = 0
 world reply Steve "<gray>again -3"
 host command_alias("dyn", "dy") = 0
@@ -346,7 +346,7 @@ world run Steve "srv hello"
 host command_reply(20, "@server-line", {text="run as player 1"}) = 0
 world reply Steve "<gray>run as player 1"
 # command Steve dyn 1.5 true
-callback token=70 ctx=21
+callback token=2112 ctx=21
 host command_reply(21, "@server-line", {text="dynamic ran"}) = 0
 world reply Steve "<gray>dynamic ran"
 host command_arg_f64(21, "amount") = 0 out=1.5
@@ -356,7 +356,7 @@ world reply Steve "<gray>amount 15"
 host command_reply(21, "@server-line", {text="loud 1"}) = 0
 world reply Steve "<gray>loud 1"
 # command Steve dy
-callback token=70 ctx=22
+callback token=2112 ctx=22
 host command_reply(22, "@server-line", {text="dynamic ran"}) = 0
 world reply Steve "<gray>dynamic ran"
 host command_arg_f64(22, "amount") = -1
@@ -366,14 +366,14 @@ world reply Steve "<gray>amount 0"
 host command_reply(22, "@server-line", {text="loud 0"}) = 0
 world reply Steve "<gray>loud 0"
 # complete Steve dyn al
-callback token=71 ctx=23
+callback token=2114 ctx=23
 host command_complete_add(23, "alpha") = 0
 host command_complete_add(23, "beta") = 0
 host command_complete_input(23, cap=256) = 2 "al"
 host command_complete_add(23, "al") = 0
 world complete "dyn al" = ["alpha", "beta", "al"]
 # complete Steve dyn
-callback token=71 ctx=24
+callback token=2114 ctx=24
 host command_complete_add(24, "alpha") = 0
 host command_complete_add(24, "beta") = 0
 host command_complete_input(24, cap=256) = 0 ""
