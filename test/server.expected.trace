@@ -175,7 +175,7 @@ host command_reply(8, "@server-line", {text="Steve is here"}) = 0
 world reply Steve "<gray>Steve is here"
 # command Steve srv info
 callback token=19 ctx=9
-host server_info(cap=1024) = 361 {"software": "Basalt", "version": "trace", "minecraft": "26.3", "protocol": 777, "tps_1m": 20, "tps_5m": 20, "tps_15m": 20, "mean_tick_ms": 1.5, "tick_rate": 20, "frozen": false, "paused": false, "online": 2, "max_players": 20, "plugins": [{"id": "example", "name": "Example", "version": "1.0.0", "disabled": false}], "plugin": {"id": "example", "name": "Example", "version": "1.0.0", "authors": ["Whiron"], "lane": 0, "lanes": 1, "folder": "plugins/example"}}
+host server_info(cap=1024) = 361 {"software": "Basalt", "version": "trace", "minecraft": "26.4", "protocol": 778, "tps_1m": 20, "tps_5m": 20, "tps_15m": 20, "mean_tick_ms": 1.5, "tick_rate": 20, "frozen": false, "paused": false, "online": 2, "max_players": 20, "plugins": [{"id": "example", "name": "Example", "version": "1.0.0", "disabled": false}], "plugin": {"id": "example", "name": "Example", "version": "1.0.0", "authors": ["Whiron"], "lane": 0, "lanes": 1, "folder": "plugins/example"}}
 host command_reply(9, "@server-line", {text="info 0"}) = 0
 world reply Steve "<gray>info 0"
 host command_reply(9, "@server-line", {text="online 2"}) = 0
