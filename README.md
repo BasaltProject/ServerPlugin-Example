@@ -18,7 +18,7 @@
   <img alt="C#" src="https://img.shields.io/badge/language-C%23-512BD4?logo=dotnet&logoColor=white">
   <img alt="WebAssembly" src="https://img.shields.io/badge/WebAssembly-654FF0?logo=webassembly&logoColor=white">
   <img alt="Plugin ABI" src="https://img.shields.io/badge/plugin_abi-1-000080">
-  <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-green">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
 </p>
 
 ## About
@@ -70,6 +70,6 @@ every branch.
 
 ## License
 
-[GPL-3.0](LICENSE).
+[MIT](LICENSE).
 
 Basalt is not affiliated with Mojang Studios or Microsoft. Minecraft is a trademark of Mojang Studios.
